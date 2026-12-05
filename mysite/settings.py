@@ -68,7 +68,7 @@ DATABASES = {
     }
 }
 
-# FLAW 4:
+# FLAW 4 - Weak Password Requirements:
 AUTH_PASSWORD_VALIDATORS = []
 
 # FIX:

@@ -8,7 +8,7 @@ app_name = 'accounts'
 urlpatterns = [
     path('register/', views.register, name='register'),
 
-    # FLAW 5:
+    # FLAW 5 - Insufficient Logging:
     path(
         'login/',
         auth_views.LoginView.as_view(template_name='accounts/login.html'),
