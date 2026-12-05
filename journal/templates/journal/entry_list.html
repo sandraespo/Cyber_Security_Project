@@ -1,0 +1,20 @@
+{% extends 'journal/base.html' %}
+
+{% block title %}My journal{% endblock %}
+
+{% block content %}
+<h1>My journal</h1>
+<p><a href="{% url 'journal:entry_create' %}">Write a new entry</a></p>
+{% if entries %}
+    <ul>
+    {% for entry in entries %}
+        <li>
+            <a href="{% url 'journal:entry_detail' entry.pk %}">{{ entry.title }}</a>
+            <small>{{ entry.created_at }}</small>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>You have not written any entries yet.</p>
+{% endif %}
+{% endblock %}

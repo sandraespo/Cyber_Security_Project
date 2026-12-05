@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>My journal</h1>
+    <p>Welcome, {{ user.username }}.</p>
+    <p><a href="{% url 'journal:entry_list' %}">Open my journal</a></p>
+    <p><a href="{% url 'journal:entry_create' %}">Write a new entry</a></p>
+    <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+</body>
+</html>

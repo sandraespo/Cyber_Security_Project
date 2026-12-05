@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>My Journal</title>
+</head>
+<body>
+    <h1>My Journal</h1>
+    <p>Write and manage your personal journal entries.</p>
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}.</p>
+        <p><a href="{% url 'journal:entry_list' %}">Open my journal</a></p>
+    {% else %}
+        <p><a href="{% url 'accounts:login' %}">Log in</a></p>
+        <p><a href="{% url 'accounts:register' %}">Register</a></p>
+    {% endif %}
+</body>
+</html>

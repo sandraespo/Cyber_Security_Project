@@ -1,0 +1,21 @@
+{% extends 'journal/base.html' %}
+
+{% block title %}{{ entry.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ entry.title }}</h1>
+<p><small>Created {{ entry.created_at }}</small></p>
+
+<!--FLAW 3: -->
+<div>{{ entry.content|safe|linebreaks }}</div>
+
+<!-- 
+FIX: 
+<div>{{ entry.content|linebreaks }}</div> 
+-->
+
+<p>
+    <a href="{% url 'journal:entry_edit' entry.pk %}">Edit</a>
+    <a href="{% url 'journal:entry_delete' entry.pk %}">Delete</a>
+</p>
+{% endblock %}
